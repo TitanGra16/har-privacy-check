@@ -2,6 +2,20 @@
 
 Check recorded HTTP traffic before committing Playwright fixtures. A local TypeScript CLI inspects supported HAR 1.2 fields and reports the entry number, field area and reason. A Git hook runs the same check on the bytes in the index. The included replay exercises a fictional profile endpoint.
 
+## See it in action
+
+A Playwright recording can contain sensitive data even when the test passes.
+This demo uses a fictional profile response containing a synthetic token and
+email address.
+
+| Fixture | GitHub Actions result |
+| --- | --- |
+| Synthetic token and email present | [2 findings — check failed](https://github.com/TitanGra16/har-privacy-check-demo/actions/runs/46766874863/job/143069821741) |
+| Clean fixture restored | [0 findings — check passed](https://github.com/TitanGra16/har-privacy-check-demo/actions/runs/46767135607/job/143070733617) |
+
+[See the change in the demo pull request](https://github.com/TitanGra16/har-privacy-check-demo/pull/1).
+The scanner reports the affected entry and field area without printing the values.
+
 ## Quick start
 
 Use Node.js 24.12+ and npm. From the project root:
