@@ -2,6 +2,8 @@
 
 Check recorded HTTP traffic before committing Playwright fixtures. A local TypeScript CLI inspects supported HAR 1.2 fields and reports the entry number, field area and reason. A Git hook runs the same check on the bytes in the index. The included replay exercises a fictional profile endpoint.
 
+[Get HAR Privacy Check on GitHub Marketplace](https://github.com/marketplace/actions/har-privacy-check) · [See the failing and passing demo](https://github.com/TitanGra16/har-privacy-check-demo/pull/1)
+
 ## See it in action
 
 A Playwright recording can contain sensitive data even when the test passes.
@@ -107,7 +109,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: TitanGra16/har-privacy-check@main
+      - uses: TitanGra16/har-privacy-check@12aff46c4db620830034eb26c7901c042fdb114d # v0.1.1
 ```
 
 The action checks tracked `.har` files and reports the entry number and field
