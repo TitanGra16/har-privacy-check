@@ -16,6 +16,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
-      - run: npm run check:index
+      - name: Check HAR fixtures with the local action
+        uses: ./
       - run: npx --no-install playwright install --with-deps --only-shell chromium
       - run: npm run replay

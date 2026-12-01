@@ -75,9 +75,30 @@ Expect two findings. Cleaning up this disposable example requires only:
 git rm -f -- examples/hook-demo.har
 ```
 
-## Next contribution
+## Use in GitHub Actions
 
-Add a failing test for a sensitive query parameter inside response.redirectURL. Extend the parser to handle relative redirects and a regression test that verifies the report never prints the URL or its parameter value.
+Create `.github/workflows/har-privacy.yml` in your repository:
+
+```yaml
+name: Check HAR privacy
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: TitanGra16/har-privacy-check@main
+```
+
+The action checks tracked `.har` files and reports the entry number and field
+area for each finding. A finding fails the job. For a reproducible workflow,
+pin the action to the full commit SHA of a reviewed version.
 
 ## References
 
