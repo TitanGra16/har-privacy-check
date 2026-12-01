@@ -53,3 +53,66 @@ test('index uses staged bytes, even after the working copy is cleaned', () => {
     assert.doesNotMatch(run.stdout + run.stderr, /SENTINEL|student@/);
   } finally { rmSync(dir, {recursive:true, force:true}); }
 });
+
+test('flags sensitive query parameters in absolute and relative redirects', () => {
+  for (const redirect of [
+    'https://demo.invalid/next?access_token=DEMO_ONLY_SENTINEL',
+    '/next?access_token=DEMO_ONLY_SENTINEL',
+    '?access_token=DEMO_ONLY_SENTINEL',
+  ]) {
+    const har = clean();
+    har.log.entries[0].response.redirectURL = redirect;
+
+    assert.deepEqual(inspect(har), [
+      {
+        entry: 1,
+        area: 'response redirect query',
+        reason: 'sensitive field',
+      },
+    ]);
+  }
+});
+
+test('accepts absent, empty, ordinary and redacted redirect targets', () => {
+  const har = clean();
+  const response = har.log.entries[0].response;
+
+  delete response.redirectURL;
+  assert.deepEqual(inspect(har), []);
+
+  for (const redirect of [
+    '',
+    '/next?page=2',
+    '/next?token=',
+    '/next?token=%5BREDACTED%5D',
+  ]) {
+    response.redirectURL = redirect;
+    assert.deepEqual(inspect(har), []);
+  }
+});
+
+test('does not count the original query again on a fragment-only redirect', () => {
+  const har = clean();
+  const entry = har.log.entries[0];
+  entry.request.url = 'https://demo.invalid/start?token=DEMO_ONLY_SENTINEL';
+  entry.response.redirectURL = '#details';
+
+  const before = clean();
+  before.log.entries[0].request.url = entry.request.url;
+
+  assert.deepEqual(inspect(har), inspect(before));
+});
+
+test('reports malformed redirect targets without exposing their contents', () => {
+  const har = clean();
+  har.log.entries[0].response.redirectURL =
+    'https://[invalid-host/next?token=DEMO_ONLY_SENTINEL';
+
+  assert.deepEqual(inspect(har), [
+    {
+      entry: 1,
+      area: 'response redirect URL',
+      reason: 'review malformed redirect',
+    },
+  ]);
+});

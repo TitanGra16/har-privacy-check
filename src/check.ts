@@ -79,6 +79,26 @@ export function inspect(document: unknown): Finding[] {
     if (url.username || url.password) add('request URL', 'embedded credentials');
     for (const [key, val] of url.searchParams) field('request URL query', key, val);
     pairs('request query list', request.queryString);
+    const redirect = response.redirectURL;
+
+    if (redirect !== undefined && redirect !== '') {
+      // A fragment-only redirect can inherit the request's query string.
+      // That query has already been checked above.
+      const base = new URL(url.href);
+      base.search = '';
+
+      const target = typeof redirect === 'string'
+        ? URL.parse(redirect, base)
+        : null;
+
+      if (target === null) {
+        add('response redirect URL', 'review malformed redirect');
+      } else {
+        for (const [key, value] of target.searchParams) {
+          field('response redirect query', key, value);
+        }
+      }
+    }
     for (const [side, data] of [['request', request], ['response', response]] as const) {
       pairs(side + ' headers', data.headers);
       pairs(side + ' cookies', data.cookies, true);
