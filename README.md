@@ -57,7 +57,7 @@ The demo uses Playwright's routeFromHAR, blocks service workers, and aborts unma
 - Sensitive query parameters in absolute and relative `response.redirectURL` targets.
 - Manual-review findings for malformed redirect targets.
 
-This starter checks plain JSON HAR up to 8 MiB per file. Opaque identifiers, arbitrary personal information, secrets under unrelated field names, path segments, fragments, redirects and vendor extensions can fall outside these checks. Compressed archives and separate payload files are outside the index scan. A clean report does not certify a capture for publication. The tool reports findings and leaves correction to the author.
+This starter checks plain JSON HAR up to 8 MiB per file. Opaque identifiers, arbitrary personal information, secrets under unrelated field names, path segments, fragments, Location headers and vendor extensions can fall outside these checks. Compressed archives and separate payload files are outside the index scan. A clean report does not certify a capture for publication. The tool reports findings and leaves correction to the author.
 
 ## Verify the hook with a synthetic file
 
