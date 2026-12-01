@@ -1,0 +1,20 @@
+{
+  "name": "har-privacy-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check HAR test fixtures for sensitive fields before committing them.",
+  "type": "module",
+  "engines": { "node": ">=24.12.0" },
+  "scripts": {
+    "check": "node src/cli.ts",
+    "check:index": "node src/cli.ts --index",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "replay": "node demo/replay.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}

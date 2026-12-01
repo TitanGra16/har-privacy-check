@@ -1,0 +1,8 @@
+node_modules/
+private-captures/
+*.har
+!examples/clean.har
+.env
+.env.*
+*.har.zip
+*.har.gz
