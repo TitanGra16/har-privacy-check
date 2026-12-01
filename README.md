@@ -54,6 +54,8 @@ The demo uses Playwright's routeFromHAR, blocks service workers, and aborts unma
 - Both copies of query parameters when present in the URL and the HAR query list.
 - Manual-review findings for encoded content, external body references, non-JSON text bodies and malformed JSON payloads.
 - Exit codes: 0 means no findings under these rules, 1 means findings or manual review, 2 means the check was incomplete.
+- Sensitive query parameters in absolute and relative `response.redirectURL` targets.
+- Manual-review findings for malformed redirect targets.
 
 This starter checks plain JSON HAR up to 8 MiB per file. Opaque identifiers, arbitrary personal information, secrets under unrelated field names, path segments, fragments, redirects and vendor extensions can fall outside these checks. Compressed archives and separate payload files are outside the index scan. A clean report does not certify a capture for publication. The tool reports findings and leaves correction to the author.
 
