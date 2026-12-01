@@ -1,6 +1,8 @@
 name: HAR Privacy Check
 description: Check tracked HAR files for sensitive fields without printing their values.
-
+branding:
+  icon: 'shield'
+  color: 'purple'
 runs:
   using: composite
   steps:
